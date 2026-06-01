@@ -18,7 +18,6 @@ const Menu = () => {
 
   const isMobile = useMediaQuery();
 
-  console.log('isMobileMenu', isMobile);
   return (
     <aside
       className={cn(

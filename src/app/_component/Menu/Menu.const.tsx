@@ -5,6 +5,7 @@ import {
   Briefcase,
   User,
   BookOpen,
+  NewspaperIcon,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -31,21 +32,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Проекты',
     href: '/projects',
     icon: Briefcase,
-    subMenu: [
-      {
-        id: 'projects-1',
-        label: 'Проект 1',
-        href: '/projects/1',
-        icon: Briefcase,
-      },
-      {
-        id: 'projects-2',
-        label: 'Проект 2',
-        href: '/projects/2',
-        icon: Briefcase,
-      },
-    ],
   },
   { id: 'analytics', label: 'Обо мне', href: '/about-me', icon: User },
   { id: 'likes', label: 'Учебник', href: '/tutorial', icon: BookOpen },
+  {
+    id: 'interesting-cases',
+    label: 'Интересные кейсы',
+    href: '/interesting-cases',
+    icon: NewspaperIcon,
+  },
 ];
