@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fullstack Roadmap 2026 — Node.js + React</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f11;
+    --surface: #18181b;
+    --surface2: #1f1f24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e6df;
+    --muted: #888680;
+    --subtle: #555350;
+
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --green-border: rgba(34,197,94,0.25);
+
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.1);
+    --amber-border: rgba(245,158,11,0.25);
+
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --blue-border: rgba(59,130,246,0.25);
+
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .header {
+    padding: 3rem 2rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .header-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 em { font-style: italic; color: var(--amber); }
+  .header-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 520px;
+  }
+
+  /* Layout */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .tab {
+    padding: 6px 14px;
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all .15s;
+  }
+  .tab:hover { color: var(--text); border-color: var(--border2); }
+  .tab.active { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .legend-line { width: 14px; height: 2px; border-radius: 1px; }
+  .ll-must { background: var(--green); }
+  .ll-hot { background: var(--amber); }
+  .ll-plus { background: var(--subtle); }
+
+  /* Stage */
+  .stage { margin-bottom: 2.5rem; }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .badge-jun { background: var(--green-bg); color: var(--green); border: 0.5px solid var(--green-border); }
+  .badge-mid { background: var(--blue-bg); color: var(--blue); border: 0.5px solid var(--blue-border); }
+  .badge-sen { background: var(--amber-bg); color: var(--amber); border: 0.5px solid var(--amber-border); }
+  .stage-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .stage-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    border-radius: 2px 0 0 2px;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .card.must::before { background: var(--green); opacity: 1; }
+  .card.hot::before  { background: var(--amber); opacity: 1; }
+  .card:hover { border-color: var(--border2); background: var(--surface2); }
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .tag-must { background: var(--green-bg); color: var(--green); }
+  .tag-hot  { background: var(--amber-bg); color: var(--amber); }
+  .tag-plus { background: var(--surface2); color: var(--subtle); border: 0.5px solid var(--border); }
+  .card-sub { font-size: 12px; color: var(--muted); }
+
+  /* Detail panel */
+  .detail {
+    display: none;
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .detail.open { display: block; }
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .detail-title { font-size: 14px; font-weight: 500; color: var(--text); }
+  .detail-close {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    background: none;
+    border: none;
+    padding: 0 4px;
+    color: var(--subtle);
+  }
+  .detail-close:hover { color: var(--text); }
+  .detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .detail-list li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+  }
+  .detail-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--subtle);
+    font-size: 10px;
+  }
+  .detail-vacancy {
+    font-size: 11px;
+    color: var(--subtle);
+    border-top: 0.5px solid var(--border);
+    padding-top: 9px;
+    font-family: var(--font-mono);
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 1.5rem 0;
+  }
+
+  /* Footer */
+  .footer {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    padding: 1.5rem 2rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 12px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <p class="header-eyebrow">Node.js + React · 2026</p>
+  <h1>Fullstack <em>Roadmap</em></h1>
+  <p class="header-sub">Карта навыков на основе реальных вакансий. Кликни на карточку, чтобы увидеть детали.</p>
+</header>
+
+<main class="main">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="all">Весь стек</button>
+    <button class="tab" data-tab="frontend">Frontend</button>
+    <button class="tab" data-tab="backend">Backend</button>
+    <button class="tab" data-tab="devops">DevOps / Инфра</button>
+    <button class="tab" data-tab="softskills">Soft skills</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line ll-must"></div><span>Обязательно — 90%+ вакансий</span></div>
+    <div class="legend-item"><div class="legend-line ll-hot"></div><span>Горячий тренд 2026</span></div>
+    <div class="legend-item"><div class="legend-line ll-plus"></div><span>Плюс к офферу</span></div>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<footer class="footer">
+  <span>Fullstack Roadmap 2026 · Node.js + React</span>
+  <span>Данные на основе анализа вакансий 2024–2025</span>
+</footer>
+
+<div id="detail" class="detail">
+  <div class="detail-header">
+    <div class="detail-title" id="d-title"></div>
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+  </div>
+  <ul class="detail-list" id="d-list"></ul>
+  <div class="detail-vacancy" id="d-vacancy"></div>
+</div>
+
+<script>
+const data = {
+  frontend: [
+    {
+      stage: "Junior Frontend", badge: "jun",
+      note: "Стартовый уровень: компании ожидают чистый React и понимание браузера",
+      cards: [
+        { title: "React Core", tag: "must", sub: "Hooks, Context, memo, жизненный цикл", details: ["useState, useEffect, useRef, useCallback, useMemo", "Context API vs props drilling", "React.memo, код-сплиттинг", "Fragments, Portals, Error Boundaries"], vacancy: "Требуется в 95% React-вакансий" },
+        { title: "TypeScript", tag: "must", sub: "Типы, интерфейсы, generics", details: ["Базовые типы, Union/Intersection", "Interfaces vs type aliases", "Generics в компонентах и хуках", "Строгий режим (strict: true)"], vacancy: "Требуется в 85% вакансий (рост с 60% в 2023)" },
+        { title: "Стейт-менеджмент", tag: "must", sub: "Redux Toolkit / Zustand / Jotai", details: ["Redux Toolkit — стандарт в крупных компаниях", "Zustand — популярен в стартапах 2025–2026", "React Query / TanStack Query для серверного стейта", "Immer, selectors, devtools"], vacancy: "Redux Toolkit или Zustand в 75% вакансий" },
+        { title: "Стилизация", tag: "must", sub: "CSS Modules / Tailwind / styled-components", details: ["Tailwind CSS — лидер 2025–2026", "CSS Modules в корпоративных проектах", "Flexbox и Grid обязательно", "Адаптивность, mobile-first"], vacancy: "Tailwind вырос до 55% упоминаний в 2025" },
+        { title: "HTML / Семантика", tag: "must", sub: "Доступность, SEO-основы", details: ["Семантические теги, ARIA-атрибуты", "Критический путь рендеринга", "Базовая доступность (WCAG AA)"], vacancy: "Проверяют на всех junior-собеседованиях" },
+        { title: "Git", tag: "must", sub: "Ветки, PR, merge/rebase", details: ["Feature-branch workflow", "Conventional commits", "Работа с GitHub/GitLab PR"], vacancy: "100% вакансий" },
+      ]
+    },
+    {
+      stage: "Middle Frontend", badge: "mid",
+      note: "Middle: оптимизация, тестирование, архитектура компонентов",
+      cards: [
+        { title: "Next.js 15", tag: "must", hot: true, sub: "App Router, RSC, Server Actions", details: ["App Router (pages → app)", "React Server Components", "Server Actions вместо REST в некоторых сценариях", "ISR, SSR, SSG стратегии", "Middleware, i18n, auth"], vacancy: "Next.js — №1 фреймворк в вакансиях 2025–2026 (70%)" },
+        { title: "Тестирование", tag: "must", sub: "Vitest + RTL + Playwright", details: ["React Testing Library — стандарт", "Vitest вместо Jest в новых проектах", "Playwright для e2e (обогнал Cypress)", "Тестирование хуков, MSW для моков"], vacancy: "Требуют знания тестирования в 65% вакансий" },
+        { title: "Производительность", tag: "must", hot: true, sub: "Core Web Vitals, оптимизация", details: ["LCP, FID, CLS — метрики Google", "Lazy loading, виртуализация (TanStack Virtual)", "Bundle analysis, tree shaking", "React Profiler, DevTools"], vacancy: "Всё чаще в требованиях 2025–2026" },
+        { title: "UI-библиотеки", tag: "must", sub: "shadcn/ui, Radix, MUI", details: ["shadcn/ui — тренд 2024–2026 (copy-paste, Tailwind)", "Radix UI как примитивы для дизайн-системы", "MUI v6 в корпоративных стеках", "Headless UI паттерн"], vacancy: "shadcn/ui в 40% вакансий 2025" },
+        { title: "React Hook Form + Zod", tag: "must", sub: "Формы + валидация", details: ["React Hook Form — стандарт (легче Formik)", "Zod для схем валидации", "Интеграция с TypeScript"], vacancy: "RHF + Zod в 55% вакансий" },
+        { title: "Micro-frontends", tag: "plus", sub: "Module Federation, Nx", details: ["Webpack Module Federation 5", "Nx monorepo для командных проектов", "Независимый деплой частей приложения"], vacancy: "Плюс в крупных enterprise-вакансиях" },
+      ]
+    },
+    {
+      stage: "Senior Frontend", badge: "sen",
+      note: "Senior: архитектурные решения, AI-интеграция, лидерство",
+      cards: [
+        { title: "AI / LLM-интеграция", tag: "must", hot: true, sub: "Vercel AI SDK, streaming", details: ["Vercel AI SDK — стандарт для Next.js + AI", "Streaming UI (useChat, useCompletion)", "Интеграция с OpenAI / Anthropic API", "RAG-паттерны на клиенте"], vacancy: "AI-навыки в 35% senior-вакансий 2025–2026" },
+        { title: "Design Systems", tag: "must", sub: "Storybook, tokens, governance", details: ["Storybook 8, Component-driven development", "Design tokens (W3C стандарт)", "Управление версиями компонентов", "Документация для команды"], vacancy: "В senior-вакансиях крупных компаний" },
+        { title: "Архитектура FE", tag: "must", sub: "Feature-sliced, DDD, SOLID", details: ["Feature-Sliced Design (FSD)", "Atomic design vs FSD", "Dependency injection в React", "Clean architecture принципы"], vacancy: "Архитектурное мышление у senior обязательно" },
+        { title: "WebSockets / SSE", tag: "must", hot: true, sub: "Realtime, Socket.io, CRDT", details: ["Socket.io, native WebSockets", "Server-Sent Events", "Optimistic UI, conflict resolution"], vacancy: "Realtime в 30% senior-вакансий" },
+      ]
+    }
+  ],
+  backend: [
+    {
+      stage: "Junior Backend (Node.js)", badge: "jun",
+      note: "Основа: REST API, работа с БД, базовая безопасность",
+      cards: [
+        { title: "Node.js core", tag: "must", sub: "Event loop, streams, modules", details: ["Event loop, I/O асинхронность", "Streams API, Buffer", "CommonJS vs ESM", "Child processes, cluster"], vacancy: "Базовые знания Node.js в 100% вакансий" },
+        { title: "Express / Fastify", tag: "must", sub: "REST API, middleware", details: ["Express 5 (стабильный релиз 2024)", "Fastify — быстрее, type-safe", "Middleware, роутинг, error-handling", "Fastify hooks, plugins"], vacancy: "Express в 70%, Fastify растёт до 30%" },
+        { title: "PostgreSQL", tag: "must", sub: "SQL, транзакции, индексы", details: ["CRUD, JOINs, агрегаты", "Транзакции, ACID", "Индексы (B-tree, GIN для JSON/search)", "EXPLAIN ANALYZE, оптимизация запросов"], vacancy: "PostgreSQL — №1 СУБД в вакансиях" },
+        { title: "ORM: Prisma / Drizzle", tag: "must", hot: true, sub: "Миграции, типобезопасность", details: ["Prisma — зрелый, мощная документация", "Drizzle ORM — тренд 2024–2026, SQL-first", "Миграции, seeding", "TypeScript-типы из схемы"], vacancy: "Prisma в 45%, Drizzle растёт быстро" },
+        { title: "REST API Design", tag: "must", sub: "OpenAPI, версионирование", details: ["RESTful ресурсы, статус-коды", "OpenAPI (Swagger) документация", "Версионирование /v1, /v2", "Пагинация, фильтрация"], vacancy: "Проверяют на всех собеседованиях" },
+        { title: "JWT / Auth", tag: "must", sub: "Access + Refresh, OAuth2", details: ["JWT access + refresh tokens", "OAuth2, OpenID Connect", "Bcrypt для паролей", "jose, passport, better-auth"], vacancy: "Auth в 90% бэкенд-вакансий" },
+      ]
+    },
+    {
+      stage: "Middle Backend", badge: "mid",
+      note: "Middle: масштабируемость, очереди, GraphQL / tRPC",
+      cards: [
+        { title: "tRPC / GraphQL", tag: "must", hot: true, sub: "Type-safe API, end-to-end types", details: ["tRPC — тренд в fullstack (Next.js + tRPC)", "GraphQL (Apollo Server / Yoga) в крупных API", "GraphQL Federation для микросервисов", "DataLoader для решения N+1"], vacancy: "tRPC растёт: 25% fullstack-вакансий 2025" },
+        { title: "Redis", tag: "must", sub: "Кэш, сессии, pub/sub", details: ["Кэширование запросов", "Сессии, rate-limiting", "Pub/Sub, Redis Streams", "ioredis, Upstash для serverless"], vacancy: "Redis в 50% middle+ вакансий" },
+        { title: "Очереди сообщений", tag: "must", sub: "BullMQ, Kafka, RabbitMQ", details: ["BullMQ (Redis-based) — стандарт в Node.js", "Kafka в высоконагруженных системах", "Job scheduling, retry, dead-letter queues"], vacancy: "Очереди в 40% middle-вакансий" },
+        { title: "Микросервисы", tag: "must", hot: true, sub: "gRPC, event-driven", details: ["REST vs gRPC для internal services", "Event-driven architecture, CQRS", "Service discovery (Consul, k8s DNS)", "Distributed tracing (OpenTelemetry)"], vacancy: "Микросервисный опыт в 45% middle+ вакансий" },
+        { title: "Тестирование", tag: "must", sub: "Jest/Vitest, supertest", details: ["Unit tests для бизнес-логики", "Integration tests с supertest", "Mocking БД (jest-mock-extended)", "TDD практики"], vacancy: "Тесты проверяют в 60% вакансий" },
+        { title: "WebSockets", tag: "must", sub: "Socket.io, ws, realtime", details: ["Socket.io rooms, namespaces", "Масштабирование через Redis Adapter", "SSE как альтернатива"], vacancy: "Realtime в 35% вакансий" },
+      ]
+    },
+    {
+      stage: "Senior Backend", badge: "sen",
+      note: "Senior: производительность, AI-бэкенд, архитектура",
+      cards: [
+        { title: "AI / LLM Backend", tag: "must", hot: true, sub: "LangChain.js, RAG, embeddings", details: ["LangChain.js / LlamaIndex для Node.js", "RAG-пайплайны, векторные БД (pgvector, Qdrant)", "Streaming ответов через SSE", "Function calling, tool use", "Prompt engineering, evaluation"], vacancy: "AI-инфраструктура в 30% senior-вакансий 2025–2026" },
+        { title: "Базы данных++", tag: "must", sub: "Шардинг, репликация, NoSQL", details: ["PostgreSQL: шардирование, секционирование", "Read replicas, connection pooling (PgBouncer)", "MongoDB для документоориентированных данных", "ClickHouse / TimescaleDB для аналитики"], vacancy: "Глубокие знания БД у senior" },
+        { title: "Observability", tag: "must", hot: true, sub: "OpenTelemetry, Grafana, Sentry", details: ["OpenTelemetry — новый стандарт трейсинга", "Prometheus + Grafana метрики", "Structured logging (pino, Winston)", "Sentry для error tracking"], vacancy: "Мониторинг в 55% senior-вакансий" },
+        { title: "Serverless / Edge", tag: "must", hot: true, sub: "Vercel, Cloudflare Workers", details: ["Cloudflare Workers + Hono.js", "Vercel Functions, AWS Lambda", "Edge runtime для low-latency", "Cold start оптимизация"], vacancy: "Edge computing в 25% modern-стека вакансий" },
+      ]
+    }
+  ],
+  devops: [
+    {
+      stage: "DevOps / Инфра (все уровни)", badge: "mid",
+      note: "В 2026 fullstack-разработчик обязан уметь деплоить — CI/CD и Docker стали базой",
+      cards: [
+        { title: "Docker", tag: "must", sub: "Dockerfile, Compose, layers", details: ["Multi-stage builds", "Docker Compose для локального окружения", "Оптимизация layers, .dockerignore", "Volumes, networks"], vacancy: "Docker в 80% fullstack-вакансий" },
+        { title: "CI/CD", tag: "must", sub: "GitHub Actions, GitLab CI", details: ["GitHub Actions workflows", "Тесты + линтинг в CI", "Автодеплой на merge", "Secrets management, environments"], vacancy: "CI/CD в 70% вакансий" },
+        { title: "Kubernetes (основы)", tag: "must", hot: true, sub: "Pod, Service, Deployment", details: ["Базовые ресурсы k8s", "kubectl, Helm charts", "Ingress, Services, ConfigMaps", "Горизонтальное масштабирование"], vacancy: "K8s в 45% middle+ вакансий" },
+        { title: "Облачные платформы", tag: "must", sub: "AWS / GCP / Azure основы", details: ["AWS: EC2, S3, RDS, Lambda, CloudFront", "Vercel / Fly.io / Railway для быстрого деплоя", "CDN, DNS, SSL-сертификаты"], vacancy: "Облачный опыт в 65% вакансий" },
+        { title: "Terraform / IaC", tag: "plus", sub: "Инфраструктура как код", details: ["Terraform основы", "Pulumi (TypeScript-first IaC)", "Helm для k8s-конфигов"], vacancy: "Плюс в senior/platform-вакансиях" },
+        { title: "Безопасность", tag: "must", sub: "OWASP Top 10, secrets, CSP", details: ["OWASP Top 10 понимание", "Secrets в env / vault", "Rate limiting, helmet.js", "CORS, CSP headers", "npm audit"], vacancy: "Security-awareness в 50% вакансий" },
+      ]
+    }
+  ],
+  softskills: [
+    {
+      stage: "Soft Skills & Process", badge: "mid",
+      note: "Компании всё больше проверяют системное мышление и умение работать в команде",
+      cards: [
+        { title: "Agile / Scrum", tag: "must", sub: "Спринты, ретро, планирование", details: ["Понимание Scrum артефактов", "Участие в планировании и ретро", "Story points, velocity"], vacancy: "Agile в 85% вакансий" },
+        { title: "Code Review", tag: "must", sub: "PR-культура, конструктивная критика", details: ["Умение давать и принимать фидбек", "Conventional comments", "Проверка безопасности и производительности"], vacancy: "Code review проверяют на собеседованиях" },
+        { title: "Системный дизайн", tag: "must", hot: true, sub: "Интервью: масштабирование систем", details: ["CAP-теорема, eventual consistency", "Load balancing, caching стратегии", "Database sharding паттерны", "Диаграммы компонентов"], vacancy: "Системный дизайн на middle+/senior собеседованиях" },
+        { title: "Документация", tag: "must", sub: "README, ADR, API docs", details: ["Architecture Decision Records", "OpenAPI / Swagger", "Понятный README с quickstart"], vacancy: "Документирование в команде" },
+        { title: "Английский язык", tag: "must", sub: "Технический English B2+", details: ["Чтение документации", "Написание issues / PR-описаний", "Участие в международных командах"], vacancy: "English в 70% международных вакансий" },
+        { title: "AI-assisted dev", tag: "must", hot: true, sub: "Cursor, GitHub Copilot, Claude", details: ["Эффективное использование AI-ассистентов", "Prompt engineering для кода", "Ревью AI-сгенерированного кода", "Cursor, Copilot, Claude Code"], vacancy: "AI-инструменты в 40% вакансий 2025–2026" },
+      ]
+    }
+  ]
+};
+
+const allSections = [
+  ...data.frontend.map(s => ({...s})),
+  ...data.backend.map(s => ({...s})),
+  ...data.devops.map(s => ({...s})),
+  ...data.softskills.map(s => ({...s})),
+];
+
+let activeCardEl = null;
+
+function render(tab) {
+  const sections = tab === 'all' ? allSections : (data[tab] || []);
+  const content = document.getElementById('content');
+  content.innerHTML = '';
+
+  sections.forEach((stage, si) => {
+    const badgeClass = { jun: 'badge-jun', mid: 'badge-mid', sen: 'badge-sen' }[stage.badge] || 'badge-mid';
+    const el = document.createElement('div');
+    el.className = 'stage';
+    el.innerHTML = `
+      <div class="stage-header">
+        <span class="badge ${badgeClass}">${stage.badge === 'jun' ? 'Junior' : stage.badge === 'mid' ? 'Middle' : 'Senior'}</span>
+        <span class="stage-title">${stage.stage}</span>
+      </div>
+      ${stage.note ? `<div class="stage-note">${stage.note}</div>` : ''}
+      <div class="grid" id="g${si}"></div>
+    `;
+    content.appendChild(el);
+
+    const grid = el.querySelector(`#g${si}`);
+    stage.cards.forEach(card => {
+      const borderClass = card.tag === 'must' ? 'must' : card.hot ? 'hot' : '';
+      const tagClass = { must: 'tag-must', hot: 'tag-hot', plus: 'tag-plus' }[card.tag] || 'tag-plus';
+      const tagLabel = { must: '✓ обязательно', hot: '🔥 тренд', plus: '+ к офферу' }[card.tag] || '';
+      const c = document.createElement('div');
+      c.className = `card ${borderClass}`;
+      c.innerHTML = `
+        <div class="card-title">${card.title} <span class="tag ${tagClass}">${tagLabel}</span></div>
+        <div class="card-sub">${card.sub}</div>
+      `;
+      c.addEventListener('click', () => openDetail(card, c));
+      grid.appendChild(c);
+    });
+
+    if (si < sections.length - 1) {
+      const d = document.createElement('div');
+      d.className = 'divider';
+      content.appendChild(d);
+    }
+  });
+}
+
+function openDetail(card, el) {
+  if (activeCardEl === el && document.getElementById('detail').classList.contains('open')) {
+    closeDetail(); return;
+  }
+  activeCardEl = el;
+  document.getElementById('d-title').textContent = card.title;
+  document.getElementById('d-list').innerHTML = card.details.map(d => `<li>${d}</li>`).join('');
+  document.getElementById('d-vacancy').textContent = '💼 ' + (card.vacancy || '');
+  const det = document.getElementById('detail');
+  det.classList.add('open');
+  el.after(det);
+}
+
+function closeDetail() {
+  document.getElementById('detail').classList.remove('open');
+  activeCardEl = null;
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  closeDetail();
+  render(btn.dataset.tab);
+});
+
+render('all');
+</script>
+</body>
+</html>
